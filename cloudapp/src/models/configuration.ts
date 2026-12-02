@@ -17,6 +17,15 @@ export interface Profile {
     library: string;
     title: string;
     user: string;
+    user_last_name: string;
+    user_first_name: string;
+    user_id: string;
+    loan_item_barcode: string;
+    loan_title: string;
+    loan_author: string;
+    loan_loan_date: string;
+    loan_due_date: string;
+    loan_call_number: string;
     loans: string;
     signature: string;
   },
@@ -27,10 +36,18 @@ export interface Profile {
     signature: string;
     date_text: string;
   },
-  order: string[]
+  order: string[];
+  user_order: string[];
+  loan_order: string[];
 }
 
 export const ORDER_FIELDS = [ 'logo', 'inst_name', 'library_name', 'title', 'patron', 'loan_list', 'signature'];
+
+/* Elementi che compongono la riga dell'utente (riordinabili e nascondibili con CSS) */
+export const USER_ORDER_FIELDS = [ 'last_name', 'first_name', 'id' ];
+
+/* Colonne (campi) della tabella dei prestiti (riordinabili e nascondibili con CSS) */
+export const LOAN_ORDER_FIELDS = [ 'item_barcode', 'title', 'author', 'loan_date', 'due_date', 'call_number' ];
 
 export const defaultProfile: Profile = {
   two_columns: false,
@@ -51,10 +68,21 @@ export const defaultProfile: Profile = {
     library: "font-size: medium;",
     title: "padding-top:10px; font-size: large;",
     user: "font-size: small; font-weight:bold;",
+    user_last_name: "margin-right: 0.3em;",
+    user_first_name: "margin-right: 0.3em;",
+    user_id: "",
+    loan_item_barcode: "",
+    loan_title: "",
+    loan_author: "",
+    loan_loan_date: "",
+    loan_due_date: "",
+    loan_call_number: "",
     loans: "padding-top: 20px;",
     signature: "padding-top:50px;",
   },
-  order: ORDER_FIELDS
+  order: [...ORDER_FIELDS],
+  user_order: [...USER_ORDER_FIELDS],
+  loan_order: [...LOAN_ORDER_FIELDS]
 }
 
 

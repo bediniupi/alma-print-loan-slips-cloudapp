@@ -18,7 +18,7 @@
     "LogoTabTitle": "<h2>Tab Logo</h2>",
     "LogoTabText": "<p>Selezionare e caricare un file immagine del logo della vostra istituzione/sistema bibliotecario.</p>",
     "OrderTabTitle":"<h2>Tab Ordine</h2>",
-    "OrderTabText": "<p>Trascinare gli elementi per riordinarli.</p>"
+    "OrderTabText": "<p>Trascinare gli elementi per riordinarli. Gli elementi della riga dell'utente (cognome, nome, ID) si riordinano nella seconda lista; per nasconderne uno usare <em>display:none;</em> nel relativo campo del tab Aspetto. Le colonne della tabella dei prestiti si riordinano nella terza lista e si nascondono allo stesso modo (campi <em>Prestiti - ...</em>).</p>"
     },
   "Configuration": {
     "Title": "Configurazione",
@@ -36,6 +36,13 @@
     "Order": "Ordine",
     "Logo": "Logo",
     "ChooseImage": "Seleziona un file immagine",
+    "UserOrder": "Ordine degli elementi dell'utente",
+    "LoanOrder": "Ordine delle colonne della tabella dei prestiti",
+    "UserParts": {
+      "last_name": "Cognome",
+      "first_name": "Nome",
+      "id": "ID utente"
+    },
     "Profile": {
       "ShowAuthors": "Visualizza la riga con gli autori",
       "TwoColumns": "Tabella in verticale",
@@ -46,6 +53,15 @@
       "library": "Biblioteca",
       "title": "Titolo",
       "user": "Utente",
+      "user_last_name": "Utente - Cognome",
+      "user_first_name": "Utente - Nome",
+      "user_id": "Utente - ID",
+      "loan_item_barcode": "Prestiti - Barcode",
+      "loan_title": "Prestiti - Titolo",
+      "loan_author": "Prestiti - Autore/i",
+      "loan_loan_date": "Prestiti - Data del prestito",
+      "loan_due_date": "Prestiti - Data di restituzione",
+      "loan_call_number": "Prestiti - Collocazione",
       "loans": "Prestiti",
       "signature": "Firma",
       "slip_title": "Titolo della ricevuta",

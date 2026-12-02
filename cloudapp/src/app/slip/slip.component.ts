@@ -19,7 +19,7 @@ export class SlipComponent implements OnInit {
   loans: Loan[];
   user: User;
   library: string;
-  loanFields = ['item_barcode', 'title', 'author', 'loan_date', 'due_date', 'call_number'];
+  loanFields: string[] = [];
 
   /* Templates */
   @ViewChild('viewContainer', { read: ViewContainerRef, static: false }) viewContainer: ViewContainerRef;
@@ -58,8 +58,10 @@ export class SlipComponent implements OnInit {
     return this.configService.get().pipe(
       tap(config => {
         this.profile=config.profiles[profileName];
-        if (!this.profile.display_authors) 
-          this.loanFields.splice(this.loanFields.indexOf('author'),1);
+        /* Le colonne seguono l'ordine configurato; l'autore si può escludere dal profilo.
+           L'elenco viene ricalcolato a ogni caricamento. */
+        this.loanFields = this.profile.loan_order
+          .filter(field => this.profile.display_authors || field !== 'author');
       }),
       switchMap(() => this.getLibraryName()),
       switchMap(() => forkJoin(links.map(l=>this.restService.call<Loan>(l)))),
@@ -70,7 +72,9 @@ export class SlipComponent implements OnInit {
       tap(user => {
         this.user = {
           ...user,
-          preferred_full_name: this.calculatePreferredFullName(user)
+          preferred_full_name: this.calculatePreferredFullName(user),
+          preferred_first_name: this.calculatePreferredFirstName(user),
+          preferred_last_name: this.calculatePreferredLastName(user)
         };
       }),
       delay(10), /* Allow viewContainer to be instatiated */
@@ -82,7 +86,16 @@ export class SlipComponent implements OnInit {
 
   styles(style: string) {
     /* Allow in-line style */
-    return this.sanitizer.bypassSecurityTrustStyle(this.profile.styles[style]);
+    return this.sanitizer.bypassSecurityTrustStyle(this.profile.styles[style] || '');
+  }
+
+  /* Stile di una colonna della tabella dei prestiti: stile della tabella + stile specifico della colonna
+     (lo stile della colonna viene dopo, così può sovrascriverlo, es. display:none;) */
+  fieldStyles(field: string) {
+    const css = [this.profile.styles.table, this.profile.styles['loan_' + field]]
+      .filter(Boolean)
+      .join('; ');
+    return this.sanitizer.bypassSecurityTrustStyle(css);
   }
 
   getLibraryName() {
@@ -95,12 +108,23 @@ export class SlipComponent implements OnInit {
       of(null)
     )
   }
-  private calculatePreferredFullName(user: User): string {
+  /* Nome (con eventuale secondo nome), usando i valori "preferred" se presenti */
+  private calculatePreferredFirstName(user: User): string {
     const first = user.pref_first_name?.trim() ? user.pref_first_name : user.first_name;
     const middle = user.pref_middle_name?.trim() ? user.pref_middle_name : '';
-    const last = user.pref_last_name?.trim() ? user.pref_last_name : user.last_name;
+    return [first, middle].filter(Boolean).join(' ');
+  }
+
+  /* Cognome, usando il valore "preferred" se presente */
+  private calculatePreferredLastName(user: User): string {
+    return user.pref_last_name?.trim() ? user.pref_last_name : user.last_name;
+  }
+
+  private calculatePreferredFullName(user: User): string {
+    const first = this.calculatePreferredFirstName(user);
+    const last = this.calculatePreferredLastName(user);
 
     // Rimuove eventuali elementi vuoti ed unisce con un solo spazio
-    return [first, middle, last].filter(Boolean).join(' ');
+    return [first, last].filter(Boolean).join(' ');
   }
 }

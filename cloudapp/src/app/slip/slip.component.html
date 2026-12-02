@@ -12,16 +12,22 @@
   <div [style]="styles('title')">{{profile.labels.slip_title}}</div>
 </ng-template>
 <ng-template #userTmpl>
-  <div [style]="styles('user')">{{user?.preferred_full_name}}<span>, </span>{{user.primary_id}}</div>
+  <div [style]="styles('user')">
+    <ng-container *ngFor="let part of profile.user_order" [ngSwitch]="part">
+      <span *ngSwitchCase="'last_name'" [style]="styles('user_last_name')">{{user.preferred_last_name}}</span>
+      <span *ngSwitchCase="'first_name'" [style]="styles('user_first_name')">{{user.preferred_first_name}}</span>
+      <span *ngSwitchCase="'id'" [style]="styles('user_id')">{{user.primary_id}}</span>
+    </ng-container>
+  </div>
 </ng-template>
 <ng-template #loansTmpl>
   <div [style]="styles('loans')" [ngSwitch]="profile.two_columns">
     <table [style]="styles('table')" *ngSwitchCase="false">
       <tr>
-        <th *ngFor="let field of loanFields" [style]="styles('table')">{{'Slip.'+field | translate}}</th>
+        <th *ngFor="let field of loanFields" [style]="fieldStyles(field)">{{'Slip.'+field | translate}}</th>
       </tr>
       <tr *ngFor="let loan of loans">
-        <td *ngFor="let field of loanFields" [style]="styles('table')" [ngSwitch]="field.indexOf('_date')>-1">
+        <td *ngFor="let field of loanFields" [style]="fieldStyles(field)" [ngSwitch]="field.indexOf('_date')>-1">
           <span *ngSwitchCase="true">{{loan[field] | date: profile.labels.date_format }}</span>
           <span *ngSwitchDefault>{{loan[field]}}</span>
         </td>
@@ -30,8 +36,8 @@
     <div *ngSwitchCase="true">
       <table [style]="styles('table')" *ngFor="let loan of loans">
         <tr *ngFor="let field of loanFields">
-          <th [style]="styles('table')">{{'Slip.'+field | translate}}</th>
-          <td [style]="styles('table')" [ngSwitch]="field.indexOf('_date')>-1">
+          <th [style]="fieldStyles(field)">{{'Slip.'+field | translate}}</th>
+          <td [style]="fieldStyles(field)" [ngSwitch]="field.indexOf('_date')>-1">
             <span *ngSwitchCase="true">{{loan[field] | date: profile.labels.date_format }}</span>
             <span *ngSwitchDefault>{{loan[field]}}</span>
           </td>

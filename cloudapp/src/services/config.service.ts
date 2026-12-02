@@ -2,8 +2,8 @@ import { Injectable } from "@angular/core";
 import { CloudAppConfigService } from "@exlibris/exl-cloudapp-angular-lib";
 import { Observable, of } from "rxjs";
 import { map, tap } from "rxjs/operators";
-import { Config, defaultConfig } from "../models/configuration";
-import { merge } from "lodash";
+import { Config, Profile, defaultProfile } from "../models/configuration";
+import { merge, cloneDeep, union } from "lodash";
 
 @Injectable({
   providedIn: 'root'
@@ -21,7 +21,14 @@ export class ConfigService {
     } else {
       return this.configService.get()
         .pipe(
-          map(config=> merge(defaultConfig, config)),
+          map(config => {
+            const saved = (config && config.profiles) || {};
+            const profiles: {[key: string]: Profile} = {};
+            union(['default'], Object.keys(saved)).forEach(name => {
+              profiles[name] = merge(cloneDeep(defaultProfile), saved[name]);
+            });
+            return { ...config, profiles } as Config;
+          }),
           tap(config=>this._config=config)
         );
     }

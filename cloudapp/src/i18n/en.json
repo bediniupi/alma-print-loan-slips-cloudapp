@@ -18,7 +18,7 @@
     "LogoTabTitle": "<h2>Logo Tab</h2>",
     "LogoTabText": "<p>Select and upload an image file of your institution/library system's logo.</p>",
     "OrderTabTitle": "<h2>Order Tab</h2>",
-    "OrderTabText": "<p>Drag and drop elements to reorder them.</p>"
+    "OrderTabText": "<p>Drag and drop elements to reorder them. The elements of the patron line (last name, first name, ID) are reordered in the second list; to hide one, use <em>display:none;</em> in its field in the Appearance tab. The columns of the loans table are reordered in the third list and hidden the same way (<em>Loans - ...</em> fields).</p>"
   },
   "Configuration": {
     "Title": "Configuration",
@@ -36,6 +36,13 @@
     "Order": "Order",
     "Logo": "Logo",
     "ChooseImage": "Select an image file",
+    "UserOrder": "Order of patron elements",
+    "LoanOrder": "Order of the loan table columns",
+    "UserParts": {
+      "last_name": "Last name",
+      "first_name": "First name",
+      "id": "Patron ID"
+    },
     "Profile": {
       "ShowAuthors": "Show authors row",
       "TwoColumns": "Vertical table",
@@ -46,6 +53,15 @@
       "library": "Library",
       "title": "Title",
       "user": "User",
+      "user_last_name": "User - Last name",
+      "user_first_name": "User - First name",
+      "user_id": "User - ID",
+      "loan_item_barcode": "Loans - Barcode",
+      "loan_title": "Loans - Title",
+      "loan_author": "Loans - Author(s)",
+      "loan_loan_date": "Loans - Loan date",
+      "loan_due_date": "Loans - Due date",
+      "loan_call_number": "Loans - Call number",
       "loans": "Loans",
       "signature": "Signature",
       "slip_title": "Slip title",

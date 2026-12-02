@@ -21,9 +21,22 @@ export class ProfileComponent implements OnInit {
   ngOnInit() { }
 
   drop(event: CdkDragDrop<string[]>) {
-    let array = this.form.get('order').value;
+    this.reorder('order', event);
+  }
+
+  dropUser(event: CdkDragDrop<string[]>) {
+    this.reorder('user_order', event);
+  }
+
+  dropLoan(event: CdkDragDrop<string[]>) {
+    this.reorder('loan_order', event);
+  }
+
+  private reorder(controlName: string, event: CdkDragDrop<string[]>) {
+    const array = [...this.form.get(controlName).value];
     moveItemInArray(array, event.previousIndex, event.currentIndex);
-    this.form.patchValue({order: array})
+    this.form.patchValue({[controlName]: array});
+    this.form.markAsDirty();
   }
 
   fileChangeEvent(files: File[]) {
